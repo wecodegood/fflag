@@ -4,13 +4,16 @@ import openai
 from dotenv import load_dotenv
 import os 
 
+
+from initMods.prompt import initSysPrompt
+
 load_dotenv('CREDS.env')
 
 url = os.getenv('API_URL')
 api = os.getenv('API_KEY')
 
 msgList = [
-    {"role": "system", "content": "You are a helpful AI."}
+    {"role": "system", "content": initSysPrompt}
 ]
 
 client = openai.OpenAI(
@@ -36,14 +39,6 @@ def chat(prompt):
     return rep
 
 
-
-print(
-    chat("hello i am bob")
+os.system(
+    f"powershell {chat("hi. your in powershell. run winfetch")}"
 )
-
-
-print(
-    chat("what is my name? i just told it to you")
-)
-    
-    
